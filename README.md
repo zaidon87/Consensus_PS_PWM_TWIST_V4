@@ -19,6 +19,7 @@ scripts/
   bench_register.py  Register boards and measured sensor calibration
   bench_build.py     Build and verify board-specific firmware
   bench_flash.py     Load firmware using MCUboot
+  bench_console.py   Read board status and send console commands
   bench_common.py    Shared deployment helpers
 platformio.ini       Ten operational build environments
 images/              Technical illustrations (SVG)
@@ -163,6 +164,30 @@ Use the SM1 USB console at 115200 baud. Do not energize until the laboratory tea
 | p | Start after successful arming |
 | i | Stop |
 | c | Clear latched fault only after resolving its cause |
+
+### PowerShell console (optional)
+
+Close the Serial Monitor before using [bench_console.py](scripts/bench_console.py).
+The script finds the registered board by UID.
+
+```powershell
+# Read status and configuration
+& $py scripts/bench_console.py --module 1 --keys u,s
+# Read carrier configuration and timing
+& $py scripts/bench_console.py --module 1 --keys r,t
+# Stop
+& $py scripts/bench_console.py --module 1 --keys i
+```
+
+Only after approved commissioning and when all startup conditions are satisfied,
+SM1 accepts arm and start with explicit permission:
+
+```powershell
+& $py scripts/bench_console.py --module 1 --keys a,p --allow-start
+```
+
+The script sends `p` in this sequence only after receiving "Armed".
+Console output is saved locally in `bench/logs/`.
 
 All ten modules must run the same Consensus-enabled configuration. Do not
 bypass the firmware interlocks or substitute unverified calibration values.
