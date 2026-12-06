@@ -2,7 +2,7 @@
 
 Local neighbour-consensus capacitor-voltage balancing and phase-shifted PWM (PS-PWM) for a single-phase modular multilevel converter (MMC), implemented in C++ on OwnTech SPIN + TWIST V1.4.2.
 
-**Repository status:** Partial import: documentation, the MATLAB firmware-equivalent controller and its arithmetic test are available. The remaining source, switched Simulink model, firmware and validation artifacts have not yet been imported.
+**Repository status:** Partial import: the MATLAB scripts, extracted controller, feeder data, C++ consensus kernel, parameters, RS485 frame protocol, original LGPL-2.1 license and selected validation records are available. This is not yet a complete or buildable firmware repository. The switched Simulink model, application sources, hardware integration, remaining tests and build artifacts have not been fully imported.
 
 ## Architecture
 
@@ -78,6 +78,13 @@ test_consensus_firmware
 
 This test checks controller arithmetic only. It does not simulate the switched converter.
 
+## Available reference and evidence
+
+- [Original Simulink model in the reference repository](https://github.com/zaidon87/MMC_phase_hackathon_circuit4_HAAS_Consensus1/blob/a73f4634a74b52905fe6161615a12c0b87225edf/MMC_models/MMC_phase_hackathon_circuit4_HAAS_Consensus1.slx). Its Git blob SHA matches the model in the V4 archive. The binary has not been copied into this repository.
+- [Extracted original MATLAB controller](MATLAB_reference/extracted/hb_sm_local_ctrl_neighbor.m) and [provenance](MATLAB_reference/extracted/PROVENANCE.txt).
+- [C++ consensus kernel](lib/mmc_core/include/mmc/consensus.hpp), [parameters](lib/mmc_core/include/mmc/params.hpp), [RS485 frame protocol](lib/mmc_core/include/mmc/protocol.hpp).
+- [Recorded host validation log](validation_results/host_tests_repository_check.log) and [on-target arithmetic comparison](validation_results/on_target_selftest.md). The full numerical vector dataset and host-test code are still pending import.
+
 ## Planned repository contents
 
 - `lib/mmc_core/`: control law, protocol, topology and node logic.
@@ -87,4 +94,4 @@ This test checks controller arithmetic only. It does not simulate the switched c
 - `documentation/`, `hardware/`: implementation and setup notes.
 - `validation_results/`, `build_logs/`: recorded evidence and firmware artifacts.
 
-The original LGPL-2.1 license and third-party notices will be retained with the source import. Review redistribution permissions and board-specific identifiers before publishing the complete archive.
+The [original LGPL-2.1 license](LICENSE) is included. Third-party notices must be retained with the remaining source import. Review redistribution permissions and board-specific identifiers before publishing the complete archive.
