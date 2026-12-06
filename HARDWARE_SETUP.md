@@ -20,15 +20,17 @@
 This is a hardware configuration summary, not a complete electrical schematic.
 Use the approved laboratory schematic and commissioning procedure.
 
-![Ten-node RS485 and hardware SYNC communication](images/rs485_sync_network.svg)
+![Shared communication domain with ten unique modules](images/rs485_sync_network.svg)
 
-*Figure 1 — Shared communication path and SM1 master role. The diagram does not specify RJ45 pinout, termination or isolation.*
+*Figure 1 — Logical communication domain: SM1 is the only master and SM2–SM10 are followers. This figure does not specify physical RJ45 pinout, cable layout, termination or isolation.*
+
+The electrical power topology is shown in [README.md](README.md). For the original laboratory circuit, see the [Circuit 4 reference documentation](https://github.com/Ayoub-Farah/MMC/blob/7c7d246efcb57bcfc83f53e415ac77119ef8c582/MMC_documentation/phase_openloop_CVB_test_tutorial.md). That tutorial uses LEG1; do not copy its power-terminal wiring directly into this LEG2 firmware project.
 
 ## Hardware signal assignments
 
 ![TWIST V1.4.2 and SPIN functional interfaces](images/twist_interfaces.svg)
 
-*Figure 2 — Functional interface diagram based on the firmware and device tree, not the physical connector placement.*
+*Figure 2 — Functional interface groups from the TWIST V1.4.2 device tree and firmware. Not a photograph, connector layout, or wiring schematic.*
 
 | Signal | Pin / channel |
 |---|---|

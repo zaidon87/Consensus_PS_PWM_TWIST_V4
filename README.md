@@ -7,9 +7,11 @@ Every module computes its own capacitor-balancing duty correction using its
 local capacitor voltage, its two logical ring neighbours and its local arm
 current. No external central controller or P/Q outer loop is required.
 
-![Ten-module MMC architecture and logical neighbour rings](images/mmc_architecture.svg)
+![Single-phase MMC Circuit 4 electrical topology](images/mmc_architecture.svg)
 
-*Figure 1 — Five upper and five lower modules; neighbour relationships are logical, over the shared bus.*
+*Figure 1 — Simplified power circuit redrawn from the original Simulink model (`system_32993`, arm subsystems `system_33002` and `system_34614`). The model contains two 2 mF split-link capacitor blocks, a 15 Ω load and two 20 mH / 0.2 Ω arm branches. This figure is not a final hardware wiring diagram.*
+
+[Original Circuit 4 reference schematic (Ayoub-Farah/MMC)](https://github.com/Ayoub-Farah/MMC/blob/7c7d246efcb57bcfc83f53e415ac77119ef8c582/MMC_documentation/phase_openloop_CVB_test_tutorial.md). The reference tutorial uses LEG1; this firmware uses LEG2.
 
 ## 1. Project structure
 
@@ -50,6 +52,10 @@ LICENSE              Original license
 Upper logical ring: SM1 – SM2 – SM3 – SM4 – SM5 – SM1.  
 Lower logical ring: SM6 – SM7 – SM8 – SM9 – SM10 – SM6.
 
+![Two independent logical neighbour rings](images/consensus_rings.svg)
+
+*Logical graph only, not a physical wiring diagram. Each module has exactly two neighbours within its own arm.*
+
 | Upper | Carrier phase | Lower | Carrier phase |
 |---|---:|---|---:|
 | SM1 (Master) | 0° | SM6 | 36° |
@@ -60,7 +66,7 @@ Lower logical ring: SM6 – SM7 – SM8 – SM9 – SM10 – SM6.
 
 ![Local neighbour-Consensus and PS-PWM control](images/local_consensus_control.svg)
 
-*Figure 2 — The local duty correction and the separate PWM-stage limit, with the original protection interlocks.*
+*Figure 2 — Local duty correction from the two neighbour voltages, local voltage and signed arm current; the hardware duty limit and gate interlock are separate.*
 
 ## 3. Install the software (Windows)
 
