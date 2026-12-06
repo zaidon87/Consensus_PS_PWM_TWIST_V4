@@ -169,7 +169,7 @@ explicit authorization and an established recovery procedure.
 
 ## 8. Operate the MMC
 
-For DC supply preparation and differential oscilloscope measurements, see [Hardware setup — DC supplies and oscilloscope](HARDWARE_SETUP.md#4-dc-supplies-and-oscilloscope), based on Ayoub's Lille CVB reference.
+For DC supply preparation and differential oscilloscope measurements, see [Hardware setup — DC supplies and oscilloscope](HARDWARE_SETUP.md#4-dc-supplies-and-oscilloscope), based on Ana Haas's full-phase hardware reference and Ayoub's LEG2 Consensus PWM implementation.
 
 Use the SM1 USB console at 115200 baud. Do not energize until the laboratory team has approved the complete electrical setup and commissioning. The ten-board powered configuration has not been validated.
 
