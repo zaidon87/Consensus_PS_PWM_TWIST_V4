@@ -2,7 +2,7 @@
 
 Local neighbour-consensus capacitor-voltage balancing and phase-shifted PWM (PS-PWM) for a single-phase modular multilevel converter (MMC), implemented in C++ on OwnTech SPIN + TWIST V1.4.2.
 
-**Repository status:** Initial documentation only. The complete source, MATLAB model, firmware and validation files are in the prepared local project archive and have not yet been imported.
+**Repository status:** Partial import: documentation, the MATLAB firmware-equivalent controller and its arithmetic test are available. The remaining source, switched Simulink model, firmware and validation artifacts have not yet been imported.
 
 ## Architecture
 
@@ -66,6 +66,17 @@ Reported results from the V4 project package:
 | Maximum two-board round completion | 77.8 us of 400 us |
 
 **Validation scope:** Two physical boards, USB power only, PWM outputs disabled. Ten-board operation and electrical capacitor balancing are not validated. PWM configuration was checked through register read-back, not electrical measurement. This is a research prototype, not a power-ready controller.
+
+## Available MATLAB test
+
+From the repository root in MATLAB:
+
+```matlab
+cd MATLAB_reference
+test_consensus_firmware
+```
+
+This test checks controller arithmetic only. It does not simulate the switched converter.
 
 ## Planned repository contents
 
