@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="561" viewBox="0 0 340 187" role="img" aria-labelledby="title desc">
+<title id="title">Master and follower module assignment</title>
+<desc id="desc">SM1 is the master. SM2 through SM10 are followers. Five modules per arm, communicating via RS485 and hardware SYNC. Functional diagram only, not physical wiring.</desc>
+<rect width="340" height="187" rx="5" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="170" y="18" font-size="12" font-weight="bold" fill="#243447" text-anchor="middle">Upper Arm</text>
+<rect x="5" y="30" width="61" height="43" rx="5" fill="#c17b24"/>
+<text x="35.5" y="47" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">SM1</text>
+<text x="35.5" y="62" fill="#ffffff" font-size="9" text-anchor="middle">Master</text>
+<path d="M35.5 73 V94 M35.5 94 V128" stroke="#64748b" stroke-opacity=".7" stroke-width="1.2" fill="none"/>
+<rect x="72" y="30" width="61" height="43" rx="5" fill="#2871b1"/>
+<text x="102.5" y="47" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">SM2</text>
+<text x="102.5" y="62" fill="#ffffff" font-size="9" text-anchor="middle">Follower</text>
+<path d="M102.5 73 V94 M102.5 94 V128" stroke="#64748b" stroke-opacity=".7" stroke-width="1.2" fill="none"/>
+<rect x="139" y="30" width="61" height="43" rx="5" fill="#2871b1"/>
+<text x="169.5" y="47" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">SM3</text>
+<text x="169.5" y="62" fill="#ffffff" font-size="9" text-anchor="middle">Follower</text>
+<path d="M169.5 73 V94 M169.5 94 V128" stroke="#64748b" stroke-opacity=".7" stroke-width="1.2" fill="none"/>
+<rect x="206" y="30" width="61" height="43" rx="5" fill="#2871b1"/>
+<text x="236.5" y="47" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">SM4</text>
+<text x="236.5" y="62" fill="#ffffff" font-size="9" text-anchor="middle">Follower</text>
+<path d="M236.5 73 V94 M236.5 94 V128" stroke="#64748b" stroke-opacity=".7" stroke-width="1.2" fill="none"/>
+<rect x="273" y="30" width="61" height="43" rx="5" fill="#2871b1"/>
+<text x="303.5" y="47" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">SM5</text>
+<text x="303.5" y="62" fill="#ffffff" font-size="9" text-anchor="middle">Follower</text>
+<path d="M303.5 73 V94 M303.5 94 V128" stroke="#64748b" stroke-opacity=".7" stroke-width="1.2" fill="none"/>
+<rect x="5" y="85" width="329" height="20" rx="4" fill="#64748b"/>
+<text x="170" y="99" text-anchor="middle" fill="#ffffff" font-size="11">RS485 + Hardware SYNC</text>
+<rect x="5" y="128" width="61" height="36" rx="5" fill="#2871b1"/>
+<text x="35.5" y="142" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">SM6</text>
+<text x="35.5" y="156" fill="#ffffff" font-size="9" text-anchor="middle">Follower</text>
+<rect x="72" y="128" width="61" height="36" rx="5" fill="#2871b1"/>
+<text x="102.5" y="142" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">SM7</text>
+<text x="102.5" y="156" fill="#ffffff" font-size="9" text-anchor="middle">Follower</text>
+<rect x="139" y="128" width="61" height="36" rx="5" fill="#2871b1"/>
+<text x="169.5" y="142" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">SM8</text>
+<text x="169.5" y="156" fill="#ffffff" font-size="9" text-anchor="middle">Follower</text>
+<rect x="206" y="128" width="61" height="36" rx="5" fill="#2871b1"/>
+<text x="236.5" y="142" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">SM9</text>
+<text x="236.5" y="156" fill="#ffffff" font-size="9" text-anchor="middle">Follower</text>
+<rect x="273" y="128" width="61" height="36" rx="5" fill="#2871b1"/>
+<text x="303.5" y="142" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">SM10</text>
+<text x="303.5" y="156" fill="#ffffff" font-size="9" text-anchor="middle">Follower</text>
+<text x="170" y="182" font-size="12" font-weight="bold" fill="#243447" text-anchor="middle">Lower Arm</text>
+</g>
+</svg>

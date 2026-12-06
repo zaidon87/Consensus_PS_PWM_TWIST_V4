@@ -42,6 +42,23 @@ LICENSE              Original license
 | Communication | RS485 at 10.625 Mbaud + hardware SYNC |
 | Power leg | LEG2 |
 
+### Master and followers
+
+![SM1 master and SM2–SM10 followers](images/master_followers.svg)
+
+*Functional communication diagram. Not a physical wiring schematic.*
+
+| Function | SM1 (Master) | SM2–SM10 (Followers) |
+|---|---|---|
+| 50 Hz reference generation | Yes | — |
+| Hardware SYNC | Output | Input |
+| RS485 role | Master | Follower |
+| Local Consensus balancing | Yes | Yes |
+| PS-PWM | Yes | Yes |
+| Voltage and current measurements | Yes | Yes |
+
+All boards use the same source code (`src/main.cpp`). The module-specific build environment in `platformio.ini` selects the module ID and role. Each firmware image has its own registered UID, sensor calibration and carrier phase.
+
 Upper logical ring: SM1 – SM2 – SM3 – SM4 – SM5 – SM1.  
 Lower logical ring: SM6 – SM7 – SM8 – SM9 – SM10 – SM6.
 
@@ -127,7 +144,7 @@ operational build can succeed.
 
 The script compiles and verifies all ten images. To build just one registered
 and calibrated module, add --modules 3 (or the required module number).
-Environments: bench_consensus_sm1 through bench_consensus_sm10.
+Environments: `bench_consensus_sm1` (Master), `bench_consensus_sm2` through `bench_consensus_sm10` (Followers). One source code, ten board-specific firmware images.
 Generated images: build_logs/bench_consensus_smN/firmware.mcuboot.bin.
 These directories are generated locally, not supplied as stale binaries.
 
