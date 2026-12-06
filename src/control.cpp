@@ -36,6 +36,15 @@ bool last_run = false;
  * sequence lock (no interrupt masking). */
 Status shared{};
 atomic<unsigned> shared_seq{0};
+
+/* Diagnostic mean over one fundamental period (50 control periods). */
+constexpr unsigned mean_window = static_cast<unsigned>(
+    1000000.0f /
+    (param::fundamental_hz * static_cast<float>(param::control_period_us)));
+static_assert(mean_window == 50, "20 ms = 50 control periods of 400 us");
+float mean_v_sum = 0.0f;
+float mean_i_sum = 0.0f;
+unsigned mean_count = 0;
 atomic<unsigned> reset_max{0};
 
 void body(uint32_t started)
@@ -43,6 +52,27 @@ void body(uint32_t started)
     protection::control_tick(started, last_run);
     link::on_tick(started);
     measurements::acquire();
+
+    /* Diagnostic: 20 ms mean of the local sample, as it goes on the bus. */
+    if (measurements::fresh()) {
+        const uint32_t sample = measurements::packed();
+        mean_v_sum += wire::voltage(static_cast<uint16_t>(sample & 4095U));
+        mean_i_sum +=
+            wire::current(static_cast<uint16_t>((sample >> 12) & 4095U));
+        if (++mean_count >= mean_window) {
+            shared.vc_mean_v = mean_v_sum / static_cast<float>(mean_window);
+            shared.i_arm_mean_a = mean_i_sum / static_cast<float>(mean_window);
+            shared.mean_valid = true;
+            mean_v_sum = 0.0f;
+            mean_i_sum = 0.0f;
+            mean_count = 0;
+        }
+    } else {
+        shared.mean_valid = false;
+        mean_v_sum = 0.0f;
+        mean_i_sum = 0.0f;
+        mean_count = 0;
+    }
 
     /* ---- Frames of the period that just ended, in bus order ------------- */
     unsigned count = 0;

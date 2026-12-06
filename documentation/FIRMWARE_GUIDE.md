@@ -23,6 +23,7 @@ The original script defaults to `G:\MMC_V4_build`. The build script performs sta
 | `diag2i_master`, `diag2i_follower` | Same, with virtual sinusoidal arm current | Physical boards |
 | `full_sm1`, `full_sm2` | Ten-board configuration | Build/static only |
 | `full_sm1_power_stage` | Power requested but calibration interlock locks output | Build/static only |
+| `bench_consensus_sm<k>` | Ten-board converter, Consensus balancing, built with `scripts/bench_build.py` ([ten-board guide](../MMC_10_BOARDS_CONSENSUS.md)) | Not built, not run |
 
 The images are board-specific. Do not flash an image built for another board. For the validated USB-only setup, identity checks, guarded loading and console commands, use [HARDWARE_SETUP.md](../HARDWARE_SETUP.md). Do not connect any power terminals for these tests.
 

@@ -21,6 +21,12 @@ struct Status {
     unsigned overruns = 0;
     uint32_t step_cycles = 0;      /* DWT cycles of the last control step    */
     uint32_t step_max_cycles = 0;
+    /* Mean of this board's own measurements over the last complete
+     * fundamental period (20 ms). i_arm > 0: current charging the capacitor.
+     * Diagnostic only; not used by the control law. */
+    float vc_mean_v = 0.0f;
+    float i_arm_mean_a = 0.0f;
+    bool mean_valid = false;
 };
 
 void step();

@@ -136,6 +136,9 @@ SYNC window is "until next roll-over"; key `w` switches it.
   ten-board build with `MMC_POWER_STAGE_ENABLE=1`, a calibration measured on
   each board, every capacitor inside the precharge window, and the
   arm-then-start sequence on SM1.
+- The tools, environments and deployment guide for that are in
+  `MMC_10_BOARDS_CONSENSUS.md` (prepared after the V4 session; not run on
+  hardware). The unresolved points of section 5 still apply.
 
 ## 7. What the two boards showed and cannot show
 

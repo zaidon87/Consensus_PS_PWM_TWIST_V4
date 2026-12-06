@@ -3,6 +3,8 @@
  */
 #include "pspwm.hpp"
 
+#include <math.h>
+
 #include "ShieldAPI.h"
 #include "SpinAPI.h"
 
@@ -25,7 +27,8 @@ void init()
     shield.power.disconnectCapacitor(LEG1);
     shield.power.disconnectCapacitor(LEG2);
     shield.power.setDutyCycleMin(ALL, 0.0f);
-    shield.power.setDutyCycleMax(ALL, 1.0f);
+    /* Hardware limit of the PWM stage (params.hpp: bootstrap supply). */
+    shield.power.setDutyCycleMax(ALL, param::pwm_duty_max);
     /* PWMA is the HRTIM phase reference: never shifted. */
     spin.pwm.setAdcDecimation(PWMA, param::adc_decimation);
     spin.pwm.setAdcDecimation(PWMC, param::adc_decimation);
@@ -46,7 +49,7 @@ void apply(float duty, bool valid, bool drive_gates)
 
     if constexpr (app::power_stage_enabled) {
         if (drive_gates) {
-            shield.power.setDutyCycle(LEG2, duty);
+            shield.power.setDutyCycle(LEG2, fminf(duty, param::pwm_duty_max));
             if (!protection::gate_on()) {
                 shield.power.start(LEG2);
                 protection::mark_gate_on();

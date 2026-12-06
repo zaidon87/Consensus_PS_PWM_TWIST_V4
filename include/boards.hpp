@@ -50,7 +50,17 @@ constexpr bool calibration_valid(const Calibration& c)
  * board is calibrated, enter its coefficients, set established = true and
  * note date and method in HARDWARE_SETUP.md.
  *
- * SM3..SM10: no board assigned. Do not invent UIDs. */
+ * SM3..SM10: no board assigned. Do not invent UIDs.
+ *
+ * Ten-board converter (MMC_10_BOARDS_CONSENSUS.md). The table is edited by
+ *   python scripts/bench_register.py uid --module <k>
+ *   python scripts/bench_register.py calibration --module <k> ...
+ * which keep one line per module in exactly this layout:
+ *   {uid_word0, {established, v_high_gain, v_high_offset,
+ *                i2_low_gain, i2_low_offset}}
+ * SM1..SM5 are the upper arm (connected to DC+), SM6..SM10 the lower arm.
+ * I2_LOW must be calibrated as the current LEAVING the VLOW2 terminal
+ * (OwnTech buck convention); the firmware uses arm current = -I2_LOW. */
 constexpr Board registry[10] = {
     /* SM1  */ {0x0032002CUL, {}},
     /* SM2  */ {0x0032003BUL, {}},

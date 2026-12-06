@@ -1,5 +1,56 @@
 # Changelog
 
+## Ten-board Consensus release branch - 2026-12-06 (not run on hardware)
+
+Deployment branch `mmc-10-boards-consensus`: the bench package below reduced
+to the single operating configuration. Firmware sources are identical to
+branch `bench-10-boards`.
+
+- `platformio.ini`: only `bench_consensus_sm1..10` remain; the `bench_dry_*`
+  and `bench_pspwm_*` environments stay on branch `bench-10-boards`.
+- `MMC_10_BOARDS_CONSENSUS.md` replaces `BENCH_10_BOARDS.md`: deployment and
+  operation only, no staged test procedure.
+- Tools accept `--stage consensus` only.
+- Two-board check, 2026-12-06 (USB power, no gate-start code): the sources
+  build with the Zephyr toolchain; images loaded on SM1 and SM2 with
+  `bench_flash.py`; identity, reference settings and `MEAN-20ms` confirmed;
+  RS485 and SYNC in both directions with zero errors. Open point: the SM1
+  console stopped answering once after a burst of pasted input (control
+  unaffected); use `scripts/console_query.py` rather than pasting text.
+
+## Bench package for ten boards - 2026-12-06 (after V4, not run on hardware)
+
+Prepared for the single-phase 5 + 5 module bench. The control law, the
+protocol, the drivers and every interlock are unchanged. The outer loop stays
+open: fixed 50 Hz sine reference from SM1. Firmware sources were syntax-checked
+against stub headers only; they were not compiled with the Zephyr toolchain.
+
+### Additions
+
+- `BENCH_10_BOARDS.md`: wiring differences, registration, calibration, staged
+  test procedure (dry, PS-PWM without balancing, Consensus).
+- `platformio.ini`: environments `bench_dry_sm<k>`, `bench_pspwm_sm<k>`,
+  `bench_consensus_sm<k>` (k = 1..10), section `[bench]`. `default_envs`
+  unchanged.
+- `scripts/bench_register.py`, `bench_build.py`, `bench_flash.py`,
+  `bench_common.py`: board registry in `include/boards.hpp`, verified builds,
+  guarded loading of test images on any registered board.
+- Console: line `MEAN-20ms` in `s` (20 ms mean of the local voltage and arm
+  current); reference settings in `u`.
+- Host tests: precharge window, balancing disabled, reference amplitude
+  (83 491 checks, was 83 478).
+
+### Changes
+
+- `params.hpp`: lower limit of the precharge window 6.0 V -> 2.5 V. With the
+  gates blocked, ten capacitors in series on 48 V reach 4.8 V at most, so the
+  former limit refused every Power start.
+- `params.hpp`: `MMC_MODULATION_PERMILLE` (default 1000, the model value; the
+  bench environments use 900) and `MMC_DUTY_MAX_PERMILLE` (default 950).
+- `pspwm.cpp`: the PWM stage limits the duty to `pwm_duty_max` (was 1.0). The
+  control law still saturates at 0..1. No effect on the V4 images, which
+  never drive a gate.
+
 ## V4 - 2026-12-06
 
 Created from V3 after the two-board hardware session (USB power only, PWM

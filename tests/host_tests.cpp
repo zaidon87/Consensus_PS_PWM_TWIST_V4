@@ -635,6 +635,80 @@ void test_full_converter()
     sim::Network forged = sim::full_converter(false);
     forged.run(40);
     CHECK(!forged.board(2).cfg.power_capable());
+
+    section("ten boards: precharge window at the blocked-state level");
+    /* Gates blocked on a 48 V link: ten capacitors in series, 4.8 V each
+     * before diode drops. A Power start must be possible from there. */
+    CHECK(mmc::param::precharge_min_v < 0.8f * mmc::param::dc_link_v /
+                                            static_cast<float>(mmc::param::total));
+    sim::Network blocked = sim::full_converter(true);
+    for (unsigned id = 1; id <= 10; ++id) {
+        blocked.board(id).v = 4.2f + 0.02f * static_cast<float>(id);
+    }
+    CHECK(sim::start(blocked));
+    CHECK(blocked.board(1).out.mode == Power);
+    /* One module far below the others (absent or shorted capacitor). */
+    sim::Network low = sim::full_converter(true);
+    for (unsigned id = 1; id <= 10; ++id) {
+        low.board(id).v = 4.3f;
+    }
+    low.board(7).v = mmc::param::precharge_min_v - 0.5f;
+    CHECK(!sim::start(low));
+    /* One module above the window. */
+    sim::Network high = sim::full_converter(true);
+    for (unsigned id = 1; id <= 10; ++id) {
+        high.board(id).v = 4.3f;
+    }
+    high.board(3).v = mmc::param::precharge_max_v + 0.5f;
+    CHECK(!sim::start(high));
+
+    section("ten boards: open loop (Consensus balancing disabled)");
+    sim::Network open;
+    for (unsigned id = 1; id <= mmc::param::total; ++id) {
+        mmc::Config c = sim::config(id, all_mask, false, true);
+        c.balance_enabled = false;
+        open.boards.emplace_back(c);
+    }
+    for (unsigned id = 1; id <= 10; ++id) {
+        /* Deliberately unbalanced capacitors and non-zero currents. */
+        open.board(id).v = 8.0f + 0.3f * static_cast<float>(id);
+        open.board(id).i = id % 2U ? 1.5f : -1.5f;
+    }
+    CHECK(sim::start(open));
+    open.run(20);
+    bool open_loop = true;
+    bool complementary = true;
+    for (unsigned id = 1; id <= 10; ++id) {
+        const sim::Board& b = open.board(id);
+        /* The duty is the arm reference alone: no correction term. */
+        open_loop = open_loop && b.out.run && b.out.mode == Power &&
+                    b.out.duty == b.out.m_arm;
+    }
+    /* Upper and lower references are complementary: m_u + m_l = 1. */
+    complementary = std::fabs(open.board(1).out.m_arm +
+                              open.board(6).out.m_arm - 1.0f) < 1.0e-6f;
+    CHECK(open_loop);
+    CHECK(complementary);
+
+    section("common reference: amplitude equals the modulation index");
+    sim::Network ref = sim::full_converter(false);
+    CHECK(sim::start(ref));
+    float peak = 0.0f;
+    float lowest_m = 1.0f;
+    float highest_m = 0.0f;
+    for (unsigned n = 0; n < 2U * 50U; ++n) { /* two fundamental periods */
+        ref.step();
+        const float s = sine(ref.board(1).out.next.ref);
+        peak = std::fmax(peak, std::fabs(s));
+        lowest_m = std::fmin(lowest_m, ref.board(2).out.m_arm);
+        highest_m = std::fmax(highest_m, ref.board(2).out.m_arm);
+    }
+    const float m_index = mmc::param::modulation_index;
+    /* 7.2 degrees per step: the sampled peak is within cos(3.6 deg) of M. */
+    CHECK(peak <= m_index + 1.0e-4f && peak >= 0.998f * m_index - 1.0e-4f);
+    CHECK(lowest_m >= 0.5f * (1.0f - m_index) - 1.0e-4f);
+    CHECK(highest_m <= 0.5f * (1.0f + m_index) + 1.0e-4f);
+    CHECK(mmc::param::pwm_duty_max > 0.5f && mmc::param::pwm_duty_max <= 1.0f);
 }
 
 /* ------------------------------------------------------------------------- */

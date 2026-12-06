@@ -100,6 +100,10 @@ void print_identity()
            app::id, param::control_period_us, param::carrier_hz,
            param::deadtime_ns, static_cast<unsigned>(param::rs485_wire_baud),
            param::balance_enabled ? 1U : 0U);
+    printk("SM%u reference M_e3=%d; PWM duty limit_e3=%d; precharge window "
+           "%d..%d mV\n",
+           app::id, milli(param::modulation_index), milli(param::pwm_duty_max),
+           milli(param::precharge_min_v), milli(param::precharge_max_v));
     printk("SM%u power stage: %s; calibration: %s; virtual arm current: %d mA\n",
            app::id,
            app::power_stage_enabled
@@ -147,6 +151,13 @@ void print_status()
            milli(wire::current((sample >> 12) & 4095U)), measurements::flags(),
            measurements::fresh() ? 1U : 0U,
            app::calibration_valid ? "board" : "none");
+    if (s.mean_valid) {
+        printk("SM%u MEAN-20ms vc_mV=%d i_arm_mA=%d (i_arm > 0: current "
+               "charging the capacitor)\n",
+               app::id, milli(s.vc_mean_v), milli(s.i_arm_mean_a));
+    } else {
+        printk("SM%u MEAN-20ms not available (no valid sample)\n", app::id);
+    }
     printk("SM%u PHYS-RS485 mask=0x%03x expected=0x%03x complete=%u healthy=%u "
            "neighbours=%u cycle=%u\n",
            app::id, o.mask, app::physical_mask, o.complete ? 1U : 0U,

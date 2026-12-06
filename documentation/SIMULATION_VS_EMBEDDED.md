@@ -18,7 +18,7 @@ None of them changes the control law; none was introduced silently.
 | Saturation | 0..1 | 0..1 |
 | Modules | 2 arms x 5 | 2 arms x 5 |
 | Fundamental | 50 Hz | 50 Hz |
-| Modulation index | `m = 1` | 1.0 |
+| Modulation index | `m = 1` | 1.0 by default; 0.9 in the bench environments (`MMC_MODULATION_PERMILLE`) |
 | Switching frequency | 200 kHz (`twist_parameters.m`) | 200 kHz |
 | Dead time | 200 ns | 200 ns |
 | Data sampling | 20 kHz | 20 kHz (ADC decimation 10) |
@@ -43,7 +43,7 @@ MATLAB (the `034;` is a separate statement). V3 uses 1.0.
 | 10 | Delay | none | one control period between measurement and use, plus PWM update at the next carrier period | Sampled system |
 | 11 | Solver step | 0.5 us | not applicable | - |
 | 12 | Sensors | ideal | uncalibrated on our two boards (OwnTech default conversion) | Calibration not yet measured |
-| 13 | Protections | none in the control function | invalid input rejected, over-voltage 15 V, over-current 8 A, precharge window 6..12.5 V, watchdogs | Embedded safety; thresholds are provisional bench values |
+| 13 | Protections | none in the control function | invalid input rejected, over-voltage 15 V, over-current 8 A, precharge window 2.5..12.5 V (6..12.5 V up to V4), watchdogs | Embedded safety; thresholds are provisional bench values |
 
 ## 3. Communication budget (calculated, not measured)
 

@@ -28,6 +28,7 @@ cloned read-only; nothing was committed or pushed to any of them.
 | `src/support/atomic.hpp`, `src/support/spsc_queue.hpp` | Lock-free helpers (ours, from the earlier clean project) |
 | `tests/`, `scripts/` | Host tests, bus simulation, build and extraction scripts, guarded upload and console capture tools |
 | `MATLAB_reference/generate_vectors.m`, `on_target_vectors.m` | Generate the MATLAB reference vectors (host comparison, on-target self-test) |
+| `MMC_10_BOARDS_CONSENSUS.md`, `scripts/bench_*.py` | Ten-board guide and tools (after V4). `bench_flash.py` reuses the loading sequence of `flash_test_image.py` |
 
 The protocol layout and the sequential token order descend from our V2
 project, which took them from the CVB_dencentralized benchmark. No line of
