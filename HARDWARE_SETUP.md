@@ -20,7 +20,15 @@
 This is a hardware configuration summary, not a complete electrical schematic.
 Use the approved laboratory schematic and commissioning procedure.
 
+![Ten-node RS485 and hardware SYNC communication](images/rs485_sync_network.svg)
+
+*Figure 1 — Shared communication path and SM1 master role. The diagram does not specify RJ45 pinout, termination or isolation.*
+
 ## Hardware signal assignments
+
+![TWIST V1.4.2 and SPIN functional interfaces](images/twist_interfaces.svg)
+
+*Figure 2 — Functional interface diagram based on the firmware and device tree, not the physical connector placement.*
 
 | Signal | Pin / channel |
 |---|---|

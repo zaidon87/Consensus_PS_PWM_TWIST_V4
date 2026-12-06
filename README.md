@@ -7,6 +7,10 @@ Every module computes its own capacitor-balancing duty correction using its
 local capacitor voltage, its two logical ring neighbours and its local arm
 current. No external central controller or P/Q outer loop is required.
 
+![Ten-module MMC architecture and logical neighbour rings](images/mmc_architecture.svg)
+
+*Figure 1 — Five upper and five lower modules; neighbour relationships are logical, over the shared bus.*
+
 ## 1. Project structure
 
 ```text
@@ -21,6 +25,7 @@ scripts/
   bench_flash.py     Load firmware using MCUboot
   bench_common.py    Shared deployment helpers
 platformio.ini       Ten operational build environments
+images/              Technical illustrations (SVG)
 HARDWARE_SETUP.md    Hardware connections and commissioning prerequisites
 LICENSE              Original license
 ```
@@ -53,7 +58,15 @@ Lower logical ring: SM6 – SM7 – SM8 – SM9 – SM10 – SM6.
 | SM4 | 216° | SM9 | 252° |
 | SM5 | 288° | SM10 | 324° |
 
+![Local neighbour-Consensus and PS-PWM control](images/local_consensus_control.svg)
+
+*Figure 2 — The local duty correction and the separate PWM-stage limit, with the original protection interlocks.*
+
 ## 3. Install the software (Windows)
+
+![Installation and deployment sequence](images/deployment_workflow.svg)
+
+*Figure 3 — Follow these steps in order; board registration and calibration precede the build.*
 
 Install Git, Visual Studio Code and its PlatformIO IDE extension (PlatformIO
 Core 6.x). The STM32 platform is pinned to ststm32@19.0.0; PlatformIO installs
