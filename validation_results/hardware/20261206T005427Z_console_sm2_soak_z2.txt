@@ -1,4 +1,0 @@
-### SM2 on COM9, opened 20261206T005427Z UTC
-
-### key 'z' (pass 1)
-Timing maxima reset

@@ -1,9 +1,0 @@
-### SM2 on COM9, opened 20261206T010233Z UTC
-
-### key 's' (pass 1)
-SM2 STATE mode=Idle run=0 gate=0 fault=0x00 tick=present ticks=35531 tick_losses=1 wdg_trips=0
-SM2 PHYS-ADC vc_mV=313 i_arm_mA=-1585 sensor_flags=0x0 fresh=1 calibration=none
-SM2 PHYS-RS485 mask=0x000 expected=0x003 complete=0 healthy=0 neighbours=0 cycle=10795
-SM2 VIRTUAL mask=0x000
-SM2 CALC no duty (not running)
-SM2 COMM rx=32994 tx=24547 echo=0 rx_err=8445 crc=0 id=0 token=8445 uart=0 resync=0 overflow=0 withheld=2 incomplete=10984 stale=10982 seq_gaps=0
