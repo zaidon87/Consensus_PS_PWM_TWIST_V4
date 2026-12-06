@@ -1,0 +1,3 @@
+### SM2 on COM9, opened 20261206T003909Z UTC
+SM2 control tick present (hardware SYNC from SM1)
+SM2 control tick ABSENT (hardware SYNC from SM1)

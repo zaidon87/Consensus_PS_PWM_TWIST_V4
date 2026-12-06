@@ -1,0 +1,15 @@
+### SM1 on COM17, opened 20261206T011618Z UTC
+
+### key 'u' (no-gate check before a/p/i/c)
+SM1 MASTER (bus + SYNC) arm=upper carrier_phase_deg=0 ring: prev=SM5 next=SM2
+SM1 UID=0032002C-42325007-20303853 expected_word0=0032002C identity=ok
+SM1 deployment: two-board diagnostic (SM1, SM2 physical; SM3..SM10 VIRTUAL)
+SM1 Ts=400 us carrier=200000 Hz deadtime=200 ns RS485=10625000 baud Kv=0.2 deadband=0.1 V Iscale=1 A balance=1
+SM1 power stage: disabled in this image (no gate-start code); calibration: NOT established (OwnTech defaults); virtual arm current: 2000 mA
+SM1 calculated bus round: 66 us for 2 board(s), 270 us for ten (period 400 us); DWT timer ok
+
+### key 'a' (pass 1)
+Armed: send p within 10 s to start in DryRun mode: gates stay disabled
+
+### key 'p' (pass 1)
+Started

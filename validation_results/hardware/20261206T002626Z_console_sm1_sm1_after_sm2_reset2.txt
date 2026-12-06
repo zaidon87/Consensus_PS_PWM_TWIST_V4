@@ -1,0 +1,10 @@
+### SM1 on COM17, opened 20261206T002626Z UTC
+
+### key 's' (pass 1)
+SM1 STATE mode=Discovery run=0 gate=0 fault=0x00 tick=present ticks=634568 tick_losses=0 wdg_trips=0
+SM1 MASTER bus_ready=0 start_ready=0 armed=0 power_possible=0
+SM1 PHYS-ADC vc_mV=352 i_arm_mA=-1673 sensor_flags=0x0 fresh=1 calibration=none
+SM1 PHYS-RS485 mask=0x001 expected=0x003 complete=0 healthy=0 neighbours=0 cycle=42243
+SM1 VIRTUAL mask=0x000 (none in this deployment)
+SM1 CALC no duty (not running)
+SM1 COMM rx=0 tx=632068 echo=0 rx_err=0 crc=0 id=0 token=0 uart=0 resync=0 overflow=0 withheld=0 incomplete=634568 stale=634568 seq_gaps=0

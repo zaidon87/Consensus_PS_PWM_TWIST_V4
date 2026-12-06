@@ -1,0 +1,15 @@
+﻿SM2 found in MCUboot serial recovery after Win32 1200-baud touch (00:23:3xZ)
+image list:
+Images:
+ image=0 slot=0
+    version: 0.0.0
+    bootable: true
+    flags: active
+    hash: bbe335d8da26e9568f9c1e15fe92b3ea5b0354912c86a996a748c46ac3c2091d
+ image=0 slot=1
+    version: 0.0.0
+    bootable: true
+    flags: confirmed
+    hash: b53d1b4ec4588a15a13ea5f1b5bfcce4bcdfdccd96c8e089c9f9db2c643ca8dd
+Split status: N/A (0)
+reset: Done

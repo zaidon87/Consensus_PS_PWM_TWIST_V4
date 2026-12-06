@@ -1,0 +1,30 @@
+### SM2 on COM9, opened 20261206T010639Z UTC
+*** Booting Zephyr OS build zephyr-v40000 ***
+Parameters for ADC 1 channel 1 have been retrieved from flash
+    Conversion type is linear, with gain=0.044914 and offset=-90.173042
+Unable to find calibration values for ADC 2 channel 1 in persistent storage. Default values will be used.
+Unable to find calibration values for ADC 1 channel 6 in persistent storage. Default values will be used.
+Parameters for ADC 2 channel 6 have been retrieved from flash
+    Conversion type is linear, with gain=0.045091 and offset=-91.162315
+Parameters for ADC 1 channel 9 have been retrieved from flash
+    Conversion type is linear, with gain=0.029844 and offset=0.220659
+Unable to find calibration values for ADC 2 channel 9 in persistent storage. Default values will be used.
+Parameters for ADC 1 channel 2 have been retrieved from flash
+    Conversion type is linear, with gain=0.004565 and offset=-9.363621
+Unable to find calibration values for ADC 2 channel 2 in persistent storage. Default values will be used.
+Unable t
+### key 'u' (pass 1)
+SM2 FOLLOWER arm=upper carrier_phase_deg=72 ring: prev=SM1 next=SM3
+SM2 UID=0032003B-42325007-20303853 expected_word0=0032003B identity=ok
+SM2 deployment: two-board diagnostic (SM1, SM2 physical; SM3..SM10 VIRTUAL)
+SM2 Ts=400 us carrier=200000 Hz deadtime=200 ns RS485=10625000 baud Kv=0.2 deadband=0.1 V Iscale=1 A balance=1
+SM2 power stage: disabled in this image (no gate-start code); calibration: NOT established (OwnTech defaults); virtual arm current: 0 mA
+SM2 calculated bus round: 66 us for 2 board(s), 270 us for ten (period 400 us); DWT timer ok
+
+### key 's' (pass 1)
+SM2 STATE mode=Idle run=0 gate=0 fault=0x00 tick=present ticks=23214 tick_losses=1 wdg_trips=0
+SM2 PHYS-ADC vc_mV=274 i_arm_mA=-1477 sensor_flags=0x0 fresh=1 calibration=none
+SM2 PHYS-RS485 mask=0x003 expected=0x003 complete=1 healthy=1 neighbours=1 cycle=12768
+SM2 VIRTUAL mask=0x3fc
+SM2 CALC no duty (not running)
+SM2 COMM rx=20676 tx=20674 echo=0 rx_err=0 crc=0 id=0 token=0 uart=0 resync=0 overflow=0 withheld=2 incomplete=2542 stale=0 seq_gaps=1

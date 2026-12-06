@@ -1,0 +1,12 @@
+{
+  "board": "SM2",
+  "environment": "comm2_follower",
+  "image": "G:\\France\\docv\\first-work\\mmc_v1\\twisthard_test\\Consensus_PS_PWM_TWIST_V4\\build_logs\\comm2_follower\\firmware.mcuboot.bin",
+  "build_flags": "build_flags = ${env.build_flags} -DMMC_DEPLOYMENT=1 -DMMC_MODULE_ID=2 ; ---- Future ten-board deployment -------------------------------------------- ; Only the two registered boards can be built today. For SM3..SM10: register ; the board UID in include/boards.hpp, then copy [env:full_sm2] with the new ; MMC_MODULE_ID. These images expect ten physical boards on the bus.",
+  "file_sha256": "ce24e5d1df0bc79b46fd4bcc414f5fce9eca1e0b80c1f2d8a400a276c80cf387",
+  "embedded_digest": "aea04a95bca971f3e7ad93dd9ebca1d4daa2d5ba72ff9baa0ca181c2bad563b0",
+  "signature": "imgtool verify passed",
+  "power_outputs": "no PowerAPI::start, connectDriver, PwmHAL::start*Output or hrtim_out_en in the ELF",
+  "role": "initSlave",
+  "uid_check": "UID word 0x0032003b present in the image"
+}

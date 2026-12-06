@@ -1,0 +1,12 @@
+### SM2 on COM9, opened 20261206T011625Z UTC
+
+### key 'z' (pass 1)
+Timing maxima reset
+
+### key 's' (pass 1)
+SM2 STATE mode=DryRun run=1 gate=0 fault=0x00 tick=present ticks=83630 tick_losses=1 wdg_trips=0
+SM2 PHYS-ADC vc_mV=274 i_arm_mA=-1507 sensor_flags=0x0 fresh=1 calibration=none
+SM2 PHYS-RS485 mask=0x003 expected=0x003 complete=1 healthy=1 neighbours=1 cycle=7342
+SM2 VIRTUAL mask=0x3fc
+SM2 CALC m_arm_e3=376 duty_e3=814 | inputs: vc_self_mV=274 [PHYS-ADC] vc_prev_mV=391 [SM1 PHYS-RS485] vc_next_mV=9690 [SM3 VIRTUAL] i_arm_mA=496 [VIRTUAL]
+SM2 COMM rx=81092 tx=81089 echo=0 rx_err=0 crc=0 id=0 token=0 uart=0 resync=0 overflow=0 withheld=3 incomplete=2543 stale=0 seq_gaps=2

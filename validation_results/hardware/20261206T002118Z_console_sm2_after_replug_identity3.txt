@@ -1,0 +1,17 @@
+### SM2 on COM9, opened 20261206T002118Z UTC
+
+### key 'u' (pass 1)
+
+### key 's' (pass 1)
+
+### key 'u' (pass 2)
+
+### key 's' (pass 2)
+
+### key 'u' (pass 3)
+
+### key 's' (pass 3)
+
+### key 'u' (pass 4)
+
+### key 's' (pass 4)

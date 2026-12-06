@@ -1,0 +1,12 @@
+{
+  "board": "SM1",
+  "environment": "comm2_master",
+  "image": "G:\\France\\docv\\first-work\\mmc_v1\\twisthard_test\\Consensus_PS_PWM_TWIST_V3\\build_logs\\comm2_master\\firmware.mcuboot.bin",
+  "build_flags": "build_flags = ${env.build_flags} -DMMC_DEPLOYMENT=1 -DMMC_MODULE_ID=1",
+  "file_sha256": "5b23e5b3ebc8055d44290900fa4582a1a526892cc1f362e1f10ac6d4c6dfb5dc",
+  "embedded_digest": "a278037628fcdf93328959f25040ccf2f30b7f56cb58187141c3fc443c3572a8",
+  "signature": "imgtool verify passed",
+  "power_outputs": "no PowerAPI::start, connectDriver, PwmHAL::start*Output or hrtim_out_en in the ELF",
+  "role": "initMaster",
+  "uid_check": "UID word 0x0032002c present in the image"
+}

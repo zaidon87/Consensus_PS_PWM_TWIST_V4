@@ -1,0 +1,15 @@
+### SM2 on COM9, opened 20261206T002623Z UTC
+***** delaying boot 1500ms (per build configuration) *****
+*** Booting Zephyr OS build zephyr-v40000 (delayed boot 1500ms) ***
+STM32 UID96 (word0 word1 word2): 0032003b 42325007 20303853; assigned SM2
+Parameters for ADC 1 channel 1 have been retrieved from flash
+    Conversion type is linear, with gain=0.044914 and offset=-90.173042
+Unable to find calibration values for ADC 2 channel 1 in persistent storage. Default values will be used.
+Unable to find calibration values for ADC 1 channel 6 in persistent storage. Default values will be used.
+Parameters for ADC 2 channel 6 have been retrieved from flash
+    Conversion type is linear, with gain=0.045091 and offset=-91.162315
+Parameters for ADC 1 channel 9 have been retrieved from flash
+    Conversion type is linear, with gain=0.029844 and offset=0.220659
+Unable to find calibration values for ADC 2 channel 9 in persistent storage. Default values will be used.
+Parameters for ADC 1 channel 2 have been retrieved from flash
+    Conversion type is linear,

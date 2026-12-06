@@ -1,0 +1,15 @@
+### SM2 on COM9, opened 20261206T001546Z UTC
+
+### key 'h' (pass 1)
+s=status  t=timing  z=reset timing maxima  u=identity  i=stop  c=clear faults (idle only)  h=help
+
+### key 's' (pass 1)
+SM2 STATE mode=Idle run=0 gate=0 fault=0x00 tick=ABSENT ticks=0 tick_losses=0 wdg_trips=0
+SM2 PHYS-ADC vc_mV=0 i_arm_mA=-10000 sensor_flags=0x1 fresh=0 calibration=none
+SM2 PHYS-RS485 mask=0x000 expected=0x003 complete=0 healthy=0 neighbours=0 cycle=0
+SM2 VIRTUAL mask=0x000 (none in this deployment)
+SM2 CALC no duty (not running)
+SM2 COMM rx=0 tx=0 echo=0 rx_err=0 crc=0 id=0 token=0 uart=0 resync=0 overflow=0 withheld=0 incomplete=0 stale=0 seq_gaps=0
+
+### key 'h' (pass 1)
+s=status  t=timing  z=reset timing maxima  u=identity  i=stop  c=clear faults (idle only)  h=help

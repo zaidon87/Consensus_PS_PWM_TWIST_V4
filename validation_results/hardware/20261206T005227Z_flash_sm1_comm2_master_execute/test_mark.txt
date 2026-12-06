@@ -1,0 +1,12 @@
+Images:
+ image=0 slot=0
+    version: 0.0.0
+    bootable: true
+    flags: active confirmed
+    hash: 590efea979956065294c53695e8dbcb8fd0f75953e6dfb43e3eb94ba84e7627f
+ image=0 slot=1
+    version: 0.0.0
+    bootable: true
+    flags: pending
+    hash: 4d371db9825c617f21d867d15a23c7fa19bdcd71ec2fc66a0f66630812cddb88
+Split status: N/A (0)
