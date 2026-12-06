@@ -1,0 +1,11 @@
+# Local generated build and editor files; preserve supplied validation evidence.
+.pio/
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+slprj/
+*.slxc
+*.asv
+.DS_Store
+Thumbs.db

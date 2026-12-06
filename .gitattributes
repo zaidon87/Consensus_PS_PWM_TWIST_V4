@@ -1,0 +1,6 @@
+# Preserve original bytes across operating systems for recorded SHA-256 checks.
+* -text
+*.slx binary
+*.mat binary
+*.elf binary
+*.bin binary

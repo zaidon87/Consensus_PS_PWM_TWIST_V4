@@ -1,0 +1,15 @@
+Extracted, unmodified, from the MATLAB Function blocks of the original model.
+Model: MATLAB_reference/MMC_phase_hackathon_circuit4_HAAS_Consensus1.slx
+Model SHA-256: 7d0ac73ad9a621593e05b3cca47affd1316b3b9833434b700844431b9a9abe03
+Function SHA-256 (LF line endings): 4b371c36729fb988f69d729131a4deddcd9ceea7e858df28847d5235b990c208
+Charts holding this function: 10 (all identical)
+  simulink/stateflow/chart_125.xml
+  simulink/stateflow/chart_422.xml
+  simulink/stateflow/chart_799.xml
+  simulink/stateflow/chart_821.xml
+  simulink/stateflow/chart_843.xml
+  simulink/stateflow/chart_865.xml
+  simulink/stateflow/chart_887.xml
+  simulink/stateflow/chart_909.xml
+  simulink/stateflow/chart_931.xml
+  simulink/stateflow/chart_953.xml
