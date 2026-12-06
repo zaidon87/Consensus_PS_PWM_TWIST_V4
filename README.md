@@ -76,6 +76,8 @@ Lower logical ring: SM6 – SM7 – SM8 – SM9 – SM10 – SM6.
 
 ## 3. Install the software (Windows)
 
+**VS Code graphical task menu:** Follow [VSCODE_INSTALL.md](VSCODE_INSTALL.md) to register, calibrate, build, upload and monitor each board using the included `.vscode/tasks.json`. Open `Tasks: Run Task` and search `MMC`. The manual PowerShell commands below remain available.
+
 ![Installation and deployment sequence](images/deployment_workflow.svg)
 
 *Figure 2 — Installation sequence.*

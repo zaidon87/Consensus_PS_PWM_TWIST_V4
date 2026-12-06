@@ -1,0 +1,993 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "MMC | 00 Install pyserial",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "pip",
+        "install",
+        "pyserial"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Run once after installing PlatformIO IDE."
+    },
+    {
+      "label": "MMC | 01 PlatformIO version",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "platformio",
+        "--version"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Verify PlatformIO Python is available."
+    },
+    {
+      "label": "MMC | 02 List boards",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_register.py",
+        "list"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Check registered UIDs and calibration before building."
+    },
+    {
+      "label": "MMC | 03 Register board UID",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_register.py",
+        "uid",
+        "--module",
+        "${input:module}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Connect exactly one unregistered board. DC link disconnected."
+    },
+    {
+      "label": "MMC | 04 Enter measured calibration",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_register.py",
+        "calibration",
+        "--module",
+        "${input:module}",
+        "--v-high",
+        "${input:vGain}",
+        "${input:vOffset}",
+        "--i2-low",
+        "${input:iGain}",
+        "${input:iOffset}",
+        "--method",
+        "${input:method}",
+        "--operator",
+        "${input:operator}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Use measured values for this physical board only."
+    },
+    {
+      "label": "MMC | 05 Build all 10 boards",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_build.py",
+        "--stage",
+        "consensus",
+        "--modules",
+        "1-10"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Requires registered and calibrated boards.",
+      "group": "build"
+    },
+    {
+      "label": "MMC | SM01 (Master) | Build",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_build.py",
+        "--stage",
+        "consensus",
+        "--modules",
+        "1"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Build and verify board-specific firmware.",
+      "group": "build"
+    },
+    {
+      "label": "MMC | SM01 (Master) | Upload (one boot)",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_flash.py",
+        "--module",
+        "1",
+        "--stage",
+        "consensus",
+        "--mcumgr",
+        "${input:mcumgr}",
+        "--execute",
+        "--approval-ref",
+        "${input:approval}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Connect the intended USB board with DC link disconnected. Temporary MCUboot image."
+    },
+    {
+      "label": "MMC | SM01 (Master) | Monitor (read status)",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_console.py",
+        "--module",
+        "1",
+        "--keys",
+        "u,s,r,t"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Read configuration, status, PWM and timing via USB. Close other serial monitors."
+    },
+    {
+      "label": "MMC | SM02 (Follower) | Build",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_build.py",
+        "--stage",
+        "consensus",
+        "--modules",
+        "2"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Build and verify board-specific firmware.",
+      "group": "build"
+    },
+    {
+      "label": "MMC | SM02 (Follower) | Upload (one boot)",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_flash.py",
+        "--module",
+        "2",
+        "--stage",
+        "consensus",
+        "--mcumgr",
+        "${input:mcumgr}",
+        "--execute",
+        "--approval-ref",
+        "${input:approval}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Connect the intended USB board with DC link disconnected. Temporary MCUboot image."
+    },
+    {
+      "label": "MMC | SM02 (Follower) | Monitor (read status)",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_console.py",
+        "--module",
+        "2",
+        "--keys",
+        "u,s,r,t"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Read configuration, status, PWM and timing via USB. Close other serial monitors."
+    },
+    {
+      "label": "MMC | SM03 (Follower) | Build",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_build.py",
+        "--stage",
+        "consensus",
+        "--modules",
+        "3"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Build and verify board-specific firmware.",
+      "group": "build"
+    },
+    {
+      "label": "MMC | SM03 (Follower) | Upload (one boot)",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_flash.py",
+        "--module",
+        "3",
+        "--stage",
+        "consensus",
+        "--mcumgr",
+        "${input:mcumgr}",
+        "--execute",
+        "--approval-ref",
+        "${input:approval}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Connect the intended USB board with DC link disconnected. Temporary MCUboot image."
+    },
+    {
+      "label": "MMC | SM03 (Follower) | Monitor (read status)",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_console.py",
+        "--module",
+        "3",
+        "--keys",
+        "u,s,r,t"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Read configuration, status, PWM and timing via USB. Close other serial monitors."
+    },
+    {
+      "label": "MMC | SM04 (Follower) | Build",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_build.py",
+        "--stage",
+        "consensus",
+        "--modules",
+        "4"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Build and verify board-specific firmware.",
+      "group": "build"
+    },
+    {
+      "label": "MMC | SM04 (Follower) | Upload (one boot)",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_flash.py",
+        "--module",
+        "4",
+        "--stage",
+        "consensus",
+        "--mcumgr",
+        "${input:mcumgr}",
+        "--execute",
+        "--approval-ref",
+        "${input:approval}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Connect the intended USB board with DC link disconnected. Temporary MCUboot image."
+    },
+    {
+      "label": "MMC | SM04 (Follower) | Monitor (read status)",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_console.py",
+        "--module",
+        "4",
+        "--keys",
+        "u,s,r,t"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Read configuration, status, PWM and timing via USB. Close other serial monitors."
+    },
+    {
+      "label": "MMC | SM05 (Follower) | Build",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_build.py",
+        "--stage",
+        "consensus",
+        "--modules",
+        "5"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Build and verify board-specific firmware.",
+      "group": "build"
+    },
+    {
+      "label": "MMC | SM05 (Follower) | Upload (one boot)",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_flash.py",
+        "--module",
+        "5",
+        "--stage",
+        "consensus",
+        "--mcumgr",
+        "${input:mcumgr}",
+        "--execute",
+        "--approval-ref",
+        "${input:approval}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Connect the intended USB board with DC link disconnected. Temporary MCUboot image."
+    },
+    {
+      "label": "MMC | SM05 (Follower) | Monitor (read status)",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_console.py",
+        "--module",
+        "5",
+        "--keys",
+        "u,s,r,t"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Read configuration, status, PWM and timing via USB. Close other serial monitors."
+    },
+    {
+      "label": "MMC | SM06 (Follower) | Build",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_build.py",
+        "--stage",
+        "consensus",
+        "--modules",
+        "6"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Build and verify board-specific firmware.",
+      "group": "build"
+    },
+    {
+      "label": "MMC | SM06 (Follower) | Upload (one boot)",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_flash.py",
+        "--module",
+        "6",
+        "--stage",
+        "consensus",
+        "--mcumgr",
+        "${input:mcumgr}",
+        "--execute",
+        "--approval-ref",
+        "${input:approval}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Connect the intended USB board with DC link disconnected. Temporary MCUboot image."
+    },
+    {
+      "label": "MMC | SM06 (Follower) | Monitor (read status)",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_console.py",
+        "--module",
+        "6",
+        "--keys",
+        "u,s,r,t"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Read configuration, status, PWM and timing via USB. Close other serial monitors."
+    },
+    {
+      "label": "MMC | SM07 (Follower) | Build",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_build.py",
+        "--stage",
+        "consensus",
+        "--modules",
+        "7"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Build and verify board-specific firmware.",
+      "group": "build"
+    },
+    {
+      "label": "MMC | SM07 (Follower) | Upload (one boot)",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_flash.py",
+        "--module",
+        "7",
+        "--stage",
+        "consensus",
+        "--mcumgr",
+        "${input:mcumgr}",
+        "--execute",
+        "--approval-ref",
+        "${input:approval}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Connect the intended USB board with DC link disconnected. Temporary MCUboot image."
+    },
+    {
+      "label": "MMC | SM07 (Follower) | Monitor (read status)",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_console.py",
+        "--module",
+        "7",
+        "--keys",
+        "u,s,r,t"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Read configuration, status, PWM and timing via USB. Close other serial monitors."
+    },
+    {
+      "label": "MMC | SM08 (Follower) | Build",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_build.py",
+        "--stage",
+        "consensus",
+        "--modules",
+        "8"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Build and verify board-specific firmware.",
+      "group": "build"
+    },
+    {
+      "label": "MMC | SM08 (Follower) | Upload (one boot)",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_flash.py",
+        "--module",
+        "8",
+        "--stage",
+        "consensus",
+        "--mcumgr",
+        "${input:mcumgr}",
+        "--execute",
+        "--approval-ref",
+        "${input:approval}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Connect the intended USB board with DC link disconnected. Temporary MCUboot image."
+    },
+    {
+      "label": "MMC | SM08 (Follower) | Monitor (read status)",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_console.py",
+        "--module",
+        "8",
+        "--keys",
+        "u,s,r,t"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Read configuration, status, PWM and timing via USB. Close other serial monitors."
+    },
+    {
+      "label": "MMC | SM09 (Follower) | Build",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_build.py",
+        "--stage",
+        "consensus",
+        "--modules",
+        "9"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Build and verify board-specific firmware.",
+      "group": "build"
+    },
+    {
+      "label": "MMC | SM09 (Follower) | Upload (one boot)",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_flash.py",
+        "--module",
+        "9",
+        "--stage",
+        "consensus",
+        "--mcumgr",
+        "${input:mcumgr}",
+        "--execute",
+        "--approval-ref",
+        "${input:approval}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Connect the intended USB board with DC link disconnected. Temporary MCUboot image."
+    },
+    {
+      "label": "MMC | SM09 (Follower) | Monitor (read status)",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_console.py",
+        "--module",
+        "9",
+        "--keys",
+        "u,s,r,t"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Read configuration, status, PWM and timing via USB. Close other serial monitors."
+    },
+    {
+      "label": "MMC | SM10 (Follower) | Build",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_build.py",
+        "--stage",
+        "consensus",
+        "--modules",
+        "10"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Build and verify board-specific firmware.",
+      "group": "build"
+    },
+    {
+      "label": "MMC | SM10 (Follower) | Upload (one boot)",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_flash.py",
+        "--module",
+        "10",
+        "--stage",
+        "consensus",
+        "--mcumgr",
+        "${input:mcumgr}",
+        "--execute",
+        "--approval-ref",
+        "${input:approval}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Connect the intended USB board with DC link disconnected. Temporary MCUboot image."
+    },
+    {
+      "label": "MMC | SM10 (Follower) | Monitor (read status)",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_console.py",
+        "--module",
+        "10",
+        "--keys",
+        "u,s,r,t"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Read configuration, status, PWM and timing via USB. Close other serial monitors."
+    },
+    {
+      "label": "MMC | Upload permanent (approved only)",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_flash.py",
+        "--module",
+        "${input:module}",
+        "--stage",
+        "consensus",
+        "--mcumgr",
+        "${input:mcumgr}",
+        "--execute",
+        "--approval-ref",
+        "${input:permanentApproval}",
+        "--permanent"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Only after firmware and recovery procedure are approved. Replaces previous image."
+    },
+    {
+      "label": "MMC | Flash records",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_flash.py",
+        "--status"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Shows saved loading records, not live status."
+    },
+    {
+      "label": "MMC | SM01 Stop (USB console)",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}/scripts/bench_console.py",
+        "--module",
+        "1",
+        "--keys",
+        "i"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "detail": "Firmware stop command; not a substitute for physical power isolation."
+    }
+  ],
+  "inputs": [
+    {
+      "id": "module",
+      "type": "pickString",
+      "description": "Module number (match the connected physical board)",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ]
+    },
+    {
+      "id": "vGain",
+      "type": "promptString",
+      "description": "Measured V_HIGH gain (V/raw count)"
+    },
+    {
+      "id": "vOffset",
+      "type": "promptString",
+      "description": "Measured V_HIGH offset (V)"
+    },
+    {
+      "id": "iGain",
+      "type": "promptString",
+      "description": "Measured I2_LOW gain (A/raw count)"
+    },
+    {
+      "id": "iOffset",
+      "type": "promptString",
+      "description": "Measured I2_LOW offset (A)"
+    },
+    {
+      "id": "method",
+      "type": "promptString",
+      "description": "Actual calibration method"
+    },
+    {
+      "id": "operator",
+      "type": "promptString",
+      "description": "Calibration operator name"
+    },
+    {
+      "id": "mcumgr",
+      "type": "promptString",
+      "description": "Full path to OwnTech-compatible mcumgr.exe (no quotation marks)"
+    },
+    {
+      "id": "approval",
+      "type": "promptString",
+      "description": "Actual loading approval: approver and date"
+    },
+    {
+      "id": "permanentApproval",
+      "type": "promptString",
+      "description": "Actual approval of permanent loading and recovery procedure: approver and date"
+    }
+  ]
+}
