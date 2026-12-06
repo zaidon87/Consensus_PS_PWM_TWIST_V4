@@ -1,17 +1,11 @@
 # MMC — 10 TWIST boards | Neighbour Consensus + PS-PWM
 
 Single-phase modular multilevel converter (MMC), five submodules per arm.
-One OwnTech TWIST V1.4.2 + SPIN controller per submodule. SM1 provides the
+The firmware targets one OwnTech TWIST V1.4.2 + SPIN controller per submodule. SM1 provides the
 50 Hz open-loop reference, RS485 communication master and hardware SYNC.
 Every module computes its own capacitor-balancing duty correction using its
 local capacitor voltage, its two logical ring neighbours and its local arm
 current. No external central controller or P/Q outer loop is required.
-
-![Single-phase MMC Circuit 4 electrical topology](images/mmc_architecture.svg)
-
-*Figure 1 — Simplified power circuit redrawn from the original Simulink model (`system_32993`, arm subsystems `system_33002` and `system_34614`). The model contains two 2 mF split-link capacitor blocks, a 15 Ω load and two 20 mH / 0.2 Ω arm branches. This figure is not a final hardware wiring diagram.*
-
-[Original Circuit 4 reference schematic (Ayoub-Farah/MMC)](https://github.com/Ayoub-Farah/MMC/blob/7c7d246efcb57bcfc83f53e415ac77119ef8c582/MMC_documentation/phase_openloop_CVB_test_tutorial.md). The reference tutorial uses LEG1; this firmware uses LEG2.
 
 ## 1. Project structure
 
@@ -32,15 +26,13 @@ HARDWARE_SETUP.md    Hardware connections and commissioning prerequisites
 LICENSE              Original license
 ```
 
-## 2. MMC configuration
+## 2. MMC configuration (firmware settings)
 
 | Parameter | Value |
 |---|---|
 | Topology | Single-phase, 5 upper + 5 lower submodules |
-| DC link (nominal) | 48 V |
-| Capacitor voltage (nominal) | 9.6 V |
-| Capacitance per submodule | 1868.4 µF |
-| Load | 15 Ω |
+| DC link (model nominal) | 48 V |
+| Capacitor voltage (model nominal) | 9.6 V |
 | Reference | 50 Hz, open loop, M = 0.9 |
 | Carrier | 200 kHz, PS-PWM |
 | Control period | 400 µs |
@@ -54,7 +46,7 @@ Lower logical ring: SM6 – SM7 – SM8 – SM9 – SM10 – SM6.
 
 ![Two independent logical neighbour rings](images/consensus_rings.svg)
 
-*Logical graph only, not a physical wiring diagram. Each module has exactly two neighbours within its own arm.*
+*Figure 1 — Logical neighbour rings and configured carrier phases, directly from consensus.hpp. Not physical wiring.*
 
 | Upper | Carrier phase | Lower | Carrier phase |
 |---|---:|---|---:|
@@ -64,15 +56,11 @@ Lower logical ring: SM6 – SM7 – SM8 – SM9 – SM10 – SM6.
 | SM4 | 216° | SM9 | 252° |
 | SM5 | 288° | SM10 | 324° |
 
-![Local neighbour-Consensus and PS-PWM control](images/local_consensus_control.svg)
-
-*Figure 2 — Local duty correction from the two neighbour voltages, local voltage and signed arm current; the hardware duty limit and gate interlock are separate.*
-
 ## 3. Install the software (Windows)
 
 ![Installation and deployment sequence](images/deployment_workflow.svg)
 
-*Figure 3 — Follow these steps in order; board registration and calibration precede the build.*
+*Figure 2 — Installation sequence.*
 
 Install Git, Visual Studio Code and its PlatformIO IDE extension (PlatformIO
 Core 6.x). The STM32 platform is pinned to ststm32@19.0.0; PlatformIO installs
@@ -96,8 +84,8 @@ use the board-specific guarded MCUboot loader.
 
 ## 4. Connect and register the boards
 
-Keep the DC link disconnected during programming. Consult
-[HARDWARE_SETUP.md](HARDWARE_SETUP.md) for the approved wiring requirements.
+Keep the DC link disconnected during programming. See
+[HARDWARE_SETUP.md](HARDWARE_SETUP.md) for firmware interfaces. Use the laboratory-approved wiring.
 
 Connect each board individually over USB. SM1 and SM2 are already assigned;
 SM3–SM10 must be registered. Check the registry, then plug in only the
@@ -154,8 +142,7 @@ the actual approval reference. Example for SM1:
 
 Repeat for module numbers 2 through 10. The loader verifies the board identity,
 image, calibration and role. By default, MCUboot loads an unconfirmed image
-that reverts on restart; maintain the approved auxiliary-power arrangement
-if moving USB between modules. Persistent loading (--permanent) requires
+that reverts on restart; follow the approved programming procedure when moving USB between modules. Persistent loading (--permanent) requires
 explicit authorization and an established recovery procedure.
 
 ```powershell
@@ -164,10 +151,7 @@ explicit authorization and an established recovery procedure.
 
 ## 8. Operate the MMC
 
-Use the SM1 USB console at 115200 baud. Before energization, the laboratory
-team must approve the complete wiring, ten-node RS485 termination, isolation,
-auxiliary supply/USB compatibility, current polarity and measured sensor
-calibration. The ten-board powered configuration has not been commissioned.
+Use the SM1 USB console at 115200 baud. Do not energize until the laboratory team has approved the complete electrical setup and commissioning. The ten-board powered configuration has not been validated.
 
 | Key | Action |
 |---|---|
