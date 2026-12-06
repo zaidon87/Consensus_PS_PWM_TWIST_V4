@@ -1,0 +1,25 @@
+
+
+Environment       : comm2_follower
+Module            : SM2
+Role              : Follower
+Deployment        : two-node comm test
+Arm               : upper
+PhaseDeg          : 72
+Neighbours        : SM1, SM3
+VirtualCurrent_mA : 0
+UsbSerial         : 423250070032003B
+PowerStage        : disabled (no gate-start code)
+GateStartLinked   : False
+SignatureVerified : True
+AutoConfirmOff    : True
+ConfirmCodeInElf  : 0
+StopCalls         : 7
+FlashBytes        : 106171
+RamBytes          : 45161
+EmbeddedImageHash : aea04a95bca971f3e7ad93dd9ebca1d4daa2d5ba72ff9baa0ca181c2bad563b0
+McubootFileSha256 : ce24e5d1df0bc79b46fd4bcc414f5fce9eca1e0b80c1f2d8a400a276c80cf387
+
+
+
+

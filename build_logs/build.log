@@ -1,0 +1,255 @@
+Processing diag2_master (platform: ststm32@19.0.0; framework: zephyr; board: spin)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/ststm32/spin.html
+PLATFORM: ST STM32 (19.0.0) > Spin
+HARDWARE: STM32G474RET6 170MHz, 128KB RAM, 222KB Flash
+DEBUG: Current (blackmagic) External (blackmagic, cmsis-dap, jlink, stlink)
+PACKAGES: 
+ - framework-zephyr @ 3.40000.0 (4.0.0) 
+ - tool-cmake @ 3.21.3 
+ - tool-dtc @ 1.4.7 
+ - tool-ninja @ 1.9.0 
+ - toolchain-gccarmnoneeabi @ 1.120301.0 (12.3.1)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 1 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- mmc_core
+Building in release mode
+Warning: MCUboot signature key is not specified! The default `root-rsa-2048.pem` will be used!
+Checking size G:\MMC_V4_build\diag2_master\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [===       ]  33.7% (used 44195 bytes from 131072 bytes)
+Flash: [====      ]  44.1% (used 100172 bytes from 227328 bytes)
+========================= [SUCCESS] Took 3.93 seconds =========================
+
+Processing diag2_follower (platform: ststm32@19.0.0; framework: zephyr; board: spin)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/ststm32/spin.html
+PLATFORM: ST STM32 (19.0.0) > Spin
+HARDWARE: STM32G474RET6 170MHz, 128KB RAM, 222KB Flash
+DEBUG: Current (blackmagic) External (blackmagic, cmsis-dap, jlink, stlink)
+PACKAGES: 
+ - framework-zephyr @ 3.40000.0 (4.0.0) 
+ - tool-cmake @ 3.21.3 
+ - tool-dtc @ 1.4.7 
+ - tool-ninja @ 1.9.0 
+ - toolchain-gccarmnoneeabi @ 1.120301.0 (12.3.1)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 1 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- mmc_core
+Building in release mode
+Warning: MCUboot signature key is not specified! The default `root-rsa-2048.pem` will be used!
+Checking size G:\MMC_V4_build\diag2_follower\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [===       ]  33.7% (used 44202 bytes from 131072 bytes)
+Flash: [====      ]  43.8% (used 99652 bytes from 227328 bytes)
+========================= [SUCCESS] Took 3.90 seconds =========================
+
+Processing diag2i_master (platform: ststm32@19.0.0; framework: zephyr; board: spin)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/ststm32/spin.html
+PLATFORM: ST STM32 (19.0.0) > Spin
+HARDWARE: STM32G474RET6 170MHz, 128KB RAM, 222KB Flash
+DEBUG: Current (blackmagic) External (blackmagic, cmsis-dap, jlink, stlink)
+PACKAGES: 
+ - framework-zephyr @ 3.40000.0 (4.0.0) 
+ - tool-cmake @ 3.21.3 
+ - tool-dtc @ 1.4.7 
+ - tool-ninja @ 1.9.0 
+ - toolchain-gccarmnoneeabi @ 1.120301.0 (12.3.1)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 1 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- mmc_core
+Building in release mode
+Warning: MCUboot signature key is not specified! The default `root-rsa-2048.pem` will be used!
+Checking size G:\MMC_V4_build\diag2i_master\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [===       ]  33.7% (used 44195 bytes from 131072 bytes)
+Flash: [====      ]  44.1% (used 100176 bytes from 227328 bytes)
+========================= [SUCCESS] Took 3.91 seconds =========================
+
+Processing diag2i_follower (platform: ststm32@19.0.0; framework: zephyr; board: spin)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/ststm32/spin.html
+PLATFORM: ST STM32 (19.0.0) > Spin
+HARDWARE: STM32G474RET6 170MHz, 128KB RAM, 222KB Flash
+DEBUG: Current (blackmagic) External (blackmagic, cmsis-dap, jlink, stlink)
+PACKAGES: 
+ - framework-zephyr @ 3.40000.0 (4.0.0) 
+ - tool-cmake @ 3.21.3 
+ - tool-dtc @ 1.4.7 
+ - tool-ninja @ 1.9.0 
+ - toolchain-gccarmnoneeabi @ 1.120301.0 (12.3.1)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 1 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- mmc_core
+Building in release mode
+Warning: MCUboot signature key is not specified! The default `root-rsa-2048.pem` will be used!
+Checking size G:\MMC_V4_build\diag2i_follower\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [===       ]  33.7% (used 44202 bytes from 131072 bytes)
+Flash: [====      ]  43.8% (used 99652 bytes from 227328 bytes)
+========================= [SUCCESS] Took 3.88 seconds =========================
+
+Processing comm2_master (platform: ststm32@19.0.0; framework: zephyr; board: spin)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/ststm32/spin.html
+PLATFORM: ST STM32 (19.0.0) > Spin
+HARDWARE: STM32G474RET6 170MHz, 128KB RAM, 222KB Flash
+DEBUG: Current (blackmagic) External (blackmagic, cmsis-dap, jlink, stlink)
+PACKAGES: 
+ - framework-zephyr @ 3.40000.0 (4.0.0) 
+ - tool-cmake @ 3.21.3 
+ - tool-dtc @ 1.4.7 
+ - tool-ninja @ 1.9.0 
+ - toolchain-gccarmnoneeabi @ 1.120301.0 (12.3.1)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 1 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- mmc_core
+Building in release mode
+Warning: MCUboot signature key is not specified! The default `root-rsa-2048.pem` will be used!
+Checking size G:\MMC_V4_build\comm2_master\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [===       ]  33.7% (used 44195 bytes from 131072 bytes)
+Flash: [====      ]  44.1% (used 100196 bytes from 227328 bytes)
+========================= [SUCCESS] Took 3.89 seconds =========================
+
+Processing comm2_follower (platform: ststm32@19.0.0; framework: zephyr; board: spin)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/ststm32/spin.html
+PLATFORM: ST STM32 (19.0.0) > Spin
+HARDWARE: STM32G474RET6 170MHz, 128KB RAM, 222KB Flash
+DEBUG: Current (blackmagic) External (blackmagic, cmsis-dap, jlink, stlink)
+PACKAGES: 
+ - framework-zephyr @ 3.40000.0 (4.0.0) 
+ - tool-cmake @ 3.21.3 
+ - tool-dtc @ 1.4.7 
+ - tool-ninja @ 1.9.0 
+ - toolchain-gccarmnoneeabi @ 1.120301.0 (12.3.1)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 1 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- mmc_core
+Building in release mode
+Warning: MCUboot signature key is not specified! The default `root-rsa-2048.pem` will be used!
+Checking size G:\MMC_V4_build\comm2_follower\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [===       ]  33.7% (used 44202 bytes from 131072 bytes)
+Flash: [====      ]  43.9% (used 99684 bytes from 227328 bytes)
+========================= [SUCCESS] Took 3.86 seconds =========================
+
+Processing full_sm1 (platform: ststm32@19.0.0; framework: zephyr; board: spin)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/ststm32/spin.html
+PLATFORM: ST STM32 (19.0.0) > Spin
+HARDWARE: STM32G474RET6 170MHz, 128KB RAM, 222KB Flash
+DEBUG: Current (blackmagic) External (blackmagic, cmsis-dap, jlink, stlink)
+PACKAGES: 
+ - framework-zephyr @ 3.40000.0 (4.0.0) 
+ - tool-cmake @ 3.21.3 
+ - tool-dtc @ 1.4.7 
+ - tool-ninja @ 1.9.0 
+ - toolchain-gccarmnoneeabi @ 1.120301.0 (12.3.1)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 1 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- mmc_core
+Building in release mode
+Warning: MCUboot signature key is not specified! The default `root-rsa-2048.pem` will be used!
+Checking size G:\MMC_V4_build\full_sm1\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [===       ]  33.7% (used 44195 bytes from 131072 bytes)
+Flash: [====      ]  44.1% (used 100144 bytes from 227328 bytes)
+========================= [SUCCESS] Took 3.88 seconds =========================
+
+Processing full_sm2 (platform: ststm32@19.0.0; framework: zephyr; board: spin)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/ststm32/spin.html
+PLATFORM: ST STM32 (19.0.0) > Spin
+HARDWARE: STM32G474RET6 170MHz, 128KB RAM, 222KB Flash
+DEBUG: Current (blackmagic) External (blackmagic, cmsis-dap, jlink, stlink)
+PACKAGES: 
+ - framework-zephyr @ 3.40000.0 (4.0.0) 
+ - tool-cmake @ 3.21.3 
+ - tool-dtc @ 1.4.7 
+ - tool-ninja @ 1.9.0 
+ - toolchain-gccarmnoneeabi @ 1.120301.0 (12.3.1)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 1 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- mmc_core
+Building in release mode
+Warning: MCUboot signature key is not specified! The default `root-rsa-2048.pem` will be used!
+Checking size G:\MMC_V4_build\full_sm2\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [===       ]  33.7% (used 44202 bytes from 131072 bytes)
+Flash: [====      ]  43.8% (used 99636 bytes from 227328 bytes)
+========================= [SUCCESS] Took 3.89 seconds =========================
+
+Processing full_sm1_power_stage (platform: ststm32@19.0.0; framework: zephyr; board: spin)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/ststm32/spin.html
+PLATFORM: ST STM32 (19.0.0) > Spin
+HARDWARE: STM32G474RET6 170MHz, 128KB RAM, 222KB Flash
+DEBUG: Current (blackmagic) External (blackmagic, cmsis-dap, jlink, stlink)
+PACKAGES: 
+ - framework-zephyr @ 3.40000.0 (4.0.0) 
+ - tool-cmake @ 3.21.3 
+ - tool-dtc @ 1.4.7 
+ - tool-ninja @ 1.9.0 
+ - toolchain-gccarmnoneeabi @ 1.120301.0 (12.3.1)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 1 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- mmc_core
+Building in release mode
+Warning: MCUboot signature key is not specified! The default `root-rsa-2048.pem` will be used!
+Checking size G:\MMC_V4_build\full_sm1_power_stage\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [===       ]  33.7% (used 44195 bytes from 131072 bytes)
+Flash: [====      ]  44.1% (used 100144 bytes from 227328 bytes)
+========================= [SUCCESS] Took 3.87 seconds =========================
+
+Environment           Status    Duration
+--------------------  --------  ------------
+diag2_master          SUCCESS   00:00:03.935
+diag2_follower        SUCCESS   00:00:03.905
+diag2i_master         SUCCESS   00:00:03.911
+diag2i_follower       SUCCESS   00:00:03.879
+comm2_master          SUCCESS   00:00:03.889
+comm2_follower        SUCCESS   00:00:03.863
+full_sm1              SUCCESS   00:00:03.881
+full_sm2              SUCCESS   00:00:03.887
+full_sm1_power_stage  SUCCESS   00:00:03.870
+========================= 9 succeeded in 00:00:35.019 =========================

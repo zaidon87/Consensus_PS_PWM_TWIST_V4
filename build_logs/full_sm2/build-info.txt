@@ -1,0 +1,25 @@
+
+
+Environment       : full_sm2
+Module            : SM2
+Role              : Follower
+Deployment        : ten-board
+Arm               : upper
+PhaseDeg          : 72
+Neighbours        : SM1, SM3
+VirtualCurrent_mA : 0
+UsbSerial         : 423250070032003B
+PowerStage        : disabled (no gate-start code)
+GateStartLinked   : False
+SignatureVerified : True
+AutoConfirmOff    : True
+ConfirmCodeInElf  : 0
+StopCalls         : 7
+FlashBytes        : 106123
+RamBytes          : 45161
+EmbeddedImageHash : a974c0aa00d579149647fdfe32c51581339c369d674fa88ce1184458bd4afd6d
+McubootFileSha256 : 1dad596b296a85343688cc144e02824c0111ec9b0e0bb0b4b2460c7f5395ac6a
+
+
+
+

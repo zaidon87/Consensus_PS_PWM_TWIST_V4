@@ -1,0 +1,25 @@
+
+
+Environment       : comm2_master
+Module            : SM1
+Role              : Master
+Deployment        : two-node comm test
+Arm               : upper
+PhaseDeg          : 0
+Neighbours        : SM5, SM2
+VirtualCurrent_mA : 0
+UsbSerial         : 423250070032002C
+PowerStage        : disabled (no gate-start code)
+GateStartLinked   : False
+SignatureVerified : True
+AutoConfirmOff    : True
+ConfirmCodeInElf  : 0
+StopCalls         : 7
+FlashBytes        : 106707
+RamBytes          : 45150
+EmbeddedImageHash : 29a121dc32175ba303f8b8ab06020a0107e74422cd73d2984f3f4b94c4d9df6c
+McubootFileSha256 : 43bbd77a4d2d52d42e730a4bfc8d9b539ecefc236c920d871fd780c946fd6b0a
+
+
+
+

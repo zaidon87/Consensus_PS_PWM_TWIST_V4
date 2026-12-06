@@ -1,0 +1,43 @@
+Host-side test run (no hardware). Date: 2026-12-06 02:25:12
+Compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Flags: -std=c++20 -O2 -Wall -Wextra -Werror -Wdouble-promotion
+Host tests of lib/mmc_core (no hardware involved)
+[control law: specification examples]
+  i=+1 A: 0.5761594   i=0 A: 0.5000000   i=-1 A: 0.4238406
+[control law: current direction]
+[control law: equal and unbalanced capacitor voltages]
+[control law: deadband boundary (strict '<', as in MATLAB)]
+[control law: deadband with bus-quantised voltages]
+  float/double deadband branch mismatches: 0; closest quantised error to 0.1 V is 0.00232 V away (k=5)
+[control law: saturation 0..1]
+[control law: float implementation against double reference]
+  166617 cases, max |float - double| = 7.159e-08
+[control law: guarded call rejects invalid inputs]
+[arm reference]
+[MATLAB equivalence (original hb_sm_local_ctrl_neighbor)]
+  48917 MATLAB vectors, max |C++ float - MATLAB double| = 1.779e-07
+  worst vector: m=0.00529721286 i=2.1190927 vs=6.88285542 vp=12.5489407 vn=10.1631346 matlab=0.87447518015698855
+  vectors within 4e-6 V of the deadband edge taking the other branch: 0
+[ring topology and carrier phases]
+[protocol: encode / decode / CRC]
+  single-bit corruption rejected: 128/128
+  16-bit burst corruption rejected: 3825/3825
+[protocol: field validation]
+[protocol: quantisation and sequence numbers]
+[protocol: virtual module measurements]
+[protocol: round assembly]
+[follower token logic]
+[ten boards: discovery, protected start, local duties]
+[ten boards: missing frame -> every board stops, bus rediscovered]
+[ten boards: CRC error on one receiver]
+[ten boards: duplicate and stale frames on the bus]
+[ten boards: faults and operator stop]
+[ten boards: synchronisation interruption on one follower]
+[ten boards: Power only when every board is power-ready]
+[two boards + eight virtual modules: discovery and start]
+[two boards: virtual modules never mask a physical failure]
+[two boards: a frame claiming a virtual module id is rejected]
+[two boards: virtual arm current (diagnostic option)]
+[pure two-node communication test (no virtual modules)]
+83478 checks, 0 failures
+ALL HOST TESTS PASSED

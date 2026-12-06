@@ -1,0 +1,25 @@
+
+
+Environment       : full_sm1
+Module            : SM1
+Role              : Master
+Deployment        : ten-board
+Arm               : upper
+PhaseDeg          : 0
+Neighbours        : SM5, SM2
+VirtualCurrent_mA : 0
+UsbSerial         : 423250070032002C
+PowerStage        : disabled (no gate-start code)
+GateStartLinked   : False
+SignatureVerified : True
+AutoConfirmOff    : True
+ConfirmCodeInElf  : 0
+StopCalls         : 7
+FlashBytes        : 106655
+RamBytes          : 45150
+EmbeddedImageHash : 6f71ed20b8001c47a3e3b7252f95e684a806346b5f4c4115b55056975591ed11
+McubootFileSha256 : 4474bb24b924c15d8d6c033fa780ebadaa16b44a9cfbf65ca9de07e6e8d9a9e1
+
+
+
+

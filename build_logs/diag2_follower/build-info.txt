@@ -1,0 +1,25 @@
+
+
+Environment       : diag2_follower
+Module            : SM2
+Role              : Follower
+Deployment        : two-board diagnostic
+Arm               : upper
+PhaseDeg          : 72
+Neighbours        : SM1, SM3
+VirtualCurrent_mA : 0
+UsbSerial         : 423250070032003B
+PowerStage        : disabled (no gate-start code)
+GateStartLinked   : False
+SignatureVerified : True
+AutoConfirmOff    : True
+ConfirmCodeInElf  : 0
+StopCalls         : 7
+FlashBytes        : 106139
+RamBytes          : 45161
+EmbeddedImageHash : bcf3df8614c01e8b6b314946fe81af9d53e1ffad955df52916daf0ef44ba4352
+McubootFileSha256 : 2da0d1416d279be15d7c210efac80e2e1cc3501b7eec2779e6db9d3e589ffc0d
+
+
+
+
